@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gjinni - Your Digital World</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap');
+
+    /* Global Styles */
+    * { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #001F3F; color: #FFD300; line-height: 1.8; overflow-x: hidden; }
+
+    /* Navigation - Adjusted for Mobile */
+    header { 
+      display: flex; justify-content: space-between; align-items: center; 
+      padding: 15px 30px; /* Reduced side padding */
+      background: rgba(0, 31, 63, 0.95); 
+      backdrop-filter: blur(15px); position: fixed; width: 100%; top: 0; z-index: 1000; 
+      border-bottom: 2px solid #FFD300; 
+    }
+    header h1 { font-size: 20px; margin: 0; color: #FFD300; font-weight: 900; letter-spacing: 2px; }
+    header nav a { color: #FFD300; text-decoration: none; margin-left: 15px; font-size: 12px; font-weight: 600; }
+
+    /* Banner Styling */
+    .top-banner-container {
+      width: 100%;
+      margin-top: 60px; /* Adjusted for mobile header height */
+      text-align: center;
+      background: #001F3F;
+      border-bottom: 2px solid #FFD300;
+    }
+    .top-banner-container img {
+      width: 100%;
+      max-width: 1200px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Hero Section - Scaled for screens */
+    .hero { 
+      padding: 60px 20px;
+      display: flex; flex-direction: column; justify-content: center; 
+      align-items: center; text-align: center; 
+      background: radial-gradient(circle at center, #003366 0%, #001F3F 80%); 
+    }
+    .hero h2 { font-size: clamp(1.8rem, 8vw, 3.5rem); max-width: 1000px; line-height: 1.2; margin-bottom: 20px; font-weight: 900; }
+    .hero p { font-size: 1rem; max-width: 700px; color: #FFD300; opacity: 0.9; margin-bottom: 30px; }
+
+    /* General Sections */
+    section { padding: 60px 5%; border-top: 1px solid rgba(255, 211, 0, 0.1); }
+    .title { text-align: center; margin-bottom: 30px; font-size: 1.8rem; font-weight: 900; text-transform: uppercase; }
+
+    /* Features Grid (Responsive 9 Cards) */
+    .features-grid { 
+      display: grid; 
+      /* On mobile (under 600px) this will automatically become 1 column */
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+      gap: 20px; 
+    }
+    .feature-group { background: #003366; border: 2px solid #FFD300; padding: 25px; border-radius: 15px; }
+    .feature-group h4 { color: #FFD300; margin-bottom: 15px; border-bottom: 1px solid #FFD300; padding-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+    .feature-list { list-style: none; padding: 0; margin: 0; }
+    .feature-list li { margin-bottom: 8px; font-size: 0.9rem; color: rgba(255, 211, 0, 0.85); }
+
+    /* Contact Details */
+    .contact-container { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; }
+    .contact-info { padding: 0 10px; text-align: center; word-wrap: break-word; }
+
+    /* Store Buttons Styling */
+    .store-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+    .store-btn {
+      display: flex; align-items: center; gap: 12px; padding: 10px 20px;
+      border-radius: 10px; border: 2px solid #FFD300; background: #000;
+      color: #FFD300; text-decoration: none; transition: 0.3s; min-width: 160px;
+    }
+    .store-btn:hover { background: #FFD300; color: #000; transform: translateY(-3px); }
+    .btn-text { display: flex; flex-direction: column; line-height: 1.2; text-align: left; }
+    .btn-text span { font-size: 9px; text-transform: uppercase; }
+    .btn-text b { font-size: 16px; }
+
+    /* Footer */
+    footer { padding: 40px 20px; text-align: center; background: #000a14; border-top: 2px solid #FFD300; }
+    .policy-links { margin-top: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .policy-btn, #open_preferences_center { background: none; border: none; color: #FFD300; font-size: 11px; cursor: pointer; text-decoration: underline; opacity: 0.7; }
+
+    /* Modal Styling - Optimized for Touch */
+    .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); }
+    .modal-content { 
+      background: #001F3F; margin: 10% auto; padding: 25px; border: 2px solid #FFD300; 
+      width: 85%; max-width: 800px; border-radius: 20px; color: #FFD300; 
+      max-height: 75vh; overflow-y: auto; position: relative; 
+    }
+    .close { color: #FFD300; float: right; font-size: 35px; font-weight: bold; cursor: pointer; }
+
+    /* MEDIA QUERIES FOR MOBILE */
+    @media (max-width: 600px) {
+      header { padding: 10px 15px; }
+      header h1 { font-size: 18px; }
+      header nav a { margin-left: 10px; font-size: 11px; }
+      
+      section { padding: 40px 20px; }
+      .title { font-size: 1.5rem; }
+      
+      .hero h2 { font-size: 1.8rem; }
+      .hero p { font-size: 0.9rem; }
+
+      .feature-group { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>GJINNI</h1>
+  <nav>
+    <a href="#philosophy">Manifesto</a>
+    <a href="#ecosystem">Dashboard</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="top-banner-container">
+  <img src="banner_image.png" alt="Gjinni Welcome Banner">
+</div>
+
+<div class="hero">
+  <h2>Your Digital World.<br>One App. Zero Noise.</h2>
+  <p>The unified ad-free platform for your life, your social circle, and your world.</p>
+</div>
+
+<section id="philosophy">
+  <div style="max-width: 850px; margin: 0 auto;">
+    <h2 class="title" style="text-align: left;">The Manifesto</h2>
+    <p>Gjinni is not just an app. It’s the feeling of finally breathing in a digital world that’s been too loud, too fragmented, and too crowded. On Gjinni, your feed is yours. Your space is yours. Your voice is yours.</p>
+    <p>Instead of jumping between messaging apps, social platforms, content tools, communities, and profiles, Gjinni brings everything together.</p>
+    <p>Your conversations. Your content. Your connections. Your identity. <b>Your world — in one place.</b></p>
+  </div>
+</section>
+
+<section id="ecosystem">
+  <h2 class="title">The Dashboard</h2>
+  <div class="features-grid">
+    <div class="feature-group">
+      <h4>My Social Circle</h4>
+      <ul class="feature-list">
+        <li>Posts, Chats, Gallery, Tweets, Comedy Club, Lights Camera Action, Weather, Calendar</li>
+      </ul>
+    </div>
+    <div class="feature-group">
+      <h4>Entertainment</h4>
+      <ul class="feature-list">
+        <li>Movies, Music, Events, Games</li>
+      </ul>
+    </div>
+    <div class="feature-group">
+      <h4>Social Media</h4>
+      <ul class="feature-list">
+        <li>Facebook, TikTok, Instagram, X, YouTube</li>
+      </ul>
+    </div>
+    <div class="feature-group">
+      <h4>Convenience</h4>
+      <ul class="feature-list">
+        <li>Rides, Food Delivery, Grocery Deliveries</li>
+      </ul>
+    </div>
+    <div class="feature-group">
+      <h4>Medical</h4>
+      <ul class="feature-list">
+        <li>Ambulance, Hospitals, Doctors, Dentists, Pharmacies</li>
+      </ul>
+    </div>
+    <div class="feature-group">
+      <h4>My World</h4>
+      <ul class="feature-list">
+        <li>News, Sport</li>
+      </ul>
+    </div>
+    <div class="feature-group">
+      <h4>Travel Partner</h4>
+      <ul class="feature-list">
+        <li>Flights, Stays, Vehicles, Travel Agents, Tour Operators</li>
+      </ul>
+    </div>
+    <div class="feature-group">
+      <h4>Lifestyle</h4>
+      <ul class="feature-list">
+        <li>Food, Wine, Restaurants, Health, Fitness, Gardening</li>
+      </ul>
+    </div>
+    <div class="feature-group">
+      <h4>Tourist Attractions</h4>
+      <ul class="feature-list">
+        <li>Museums, Cultural Places, Theatres, Botanical, Hiking Trials</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="title">Contact Details</h2>
+  <div class="contact-info">
+    <p><b>Address:</b> 135 Arnold Street, Bonny Brooke, Kraaifontein, Western Cape, South Africa.</p>
+    <p><b>Email:</b> support@gjinni.com</p>
+    <p><b>Whatsapp:</b> +27 63 845 6137</p>
+  </div>
+</section>
+
+<section id="download" style="text-align: center; background: #00172e;">
+  <h2 class="title">Get Gjinni Now</h2>
+  <div class="store-buttons">
+    <a href="#" class="store-btn">
+      <i class="fab fa-apple"></i>
+      <div class="btn-text"><span>Download on the</span><b>App Store</b></div>
+    </a>
+    <a href="#" class="store-btn">
+      <i class="fab fa-google-play"></i>
+      <div class="btn-text"><span>Get it on</span><b>Google Play</b></div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© Jan Behr Gjinni-app 2026</p>
+  <div class="policy-links">
+    <button class="policy-btn" onclick="openModal('privacy')">Privacy Policy</button>
+    <a href="#" id="open_preferences_center">Cookie Preferences</a>
+  </div>
+</footer>
+
+<div id="privacy" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('privacy')">×</span>
+    <h1>Privacy Policy</h1>
+    <p>Your privacy is protected. We collect minimal data only to provide the services you request.</p>
+  </div>
+</div>
+
+<script>
+  function openModal(id) { document.getElementById(id).style.display = "block"; document.body.style.overflow = "hidden"; }
+  function closeModal(id) { document.getElementById(id).style.display = "none"; document.body.style.overflow = "auto"; }
+</script>
+
+</body>
+</html>
